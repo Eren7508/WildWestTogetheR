@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &8251383712324623879
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 551.03894
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.19050688
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 542.6195
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.000051032606
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.06982799
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.99755883
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.0007285866
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -179.916
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -171.992
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}
+      propertyPath: m_Name
+      value: PDynamite
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 54dea954120ce1f4ea31d8326d4c6cb0, type: 3}

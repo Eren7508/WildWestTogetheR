@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66b99bc0787466f4cadd19c2c15d6768, type: 3}
+  m_Name: CustomerAppearanceConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Market.CustomerAppearanceConfig
+  skinMaterialTemplate: {fileID: 0}
+  skinColors:
+  - {r: 0.88, g: 0.71, b: 0.58, a: 1}
+  - {r: 0.77, g: 0.56, b: 0.4, a: 1}
+  - {r: 0.48, g: 0.32, b: 0.22, a: 1}
+  - {r: 0.92, g: 0.79, b: 0.68, a: 1}
+  - {r: 0.20754719, g: 0.14075789, b: 0.08732645, a: 1}
+  hairColors:
+  - {r: 0, g: 0, b: 0, a: 1}
+  - {r: 0.35, g: 0.2, b: 0.08, a: 1}
+  - {r: 0.85, g: 0.7, b: 0.3, a: 1}
+  - {r: 0.8, g: 0.4, b: 0.1, a: 1}
+  - {r: 0.6, g: 0.15, b: 0.15, a: 1}
+  - {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  - {r: 1, g: 1, b: 1, a: 1}
+  torsoMeshes: []
+  clothingMaterials: []
+  hats:
+  - {fileID: 8232158544047998899, guid: 0c70749799fbfe645a2042b7c98cdc19, type: 3}
+  - {fileID: 6230118133065012047, guid: a761463c33954aa4cac6e3f21929f17f, type: 3}
+  hairs: []
+  glasses: []
+  bandanas: []
+  mustaches:
+  - {fileID: 6318057160742393389, guid: 192f0e9eb75eab54f9a8b03976b89275, type: 3}
+  - {fileID: 6969315261230186612, guid: 8892867a5d58da642a682c3e55973184, type: 3}
+  - {fileID: 6209219072649525809, guid: ac64509eed27396429d8b6ac3ada6c4e, type: 3}
+  beards:
+  - {fileID: 919132149155446097, guid: 2b87c466e59fa994091d89ecddeb165d, type: 3}
+  hatChance: 0.5
+  hairChance: 0.7
+  glassesChance: 0.15
+  bandanaChance: 0.1
+  mustacheChance: 1
+  beardChance: 0.2
