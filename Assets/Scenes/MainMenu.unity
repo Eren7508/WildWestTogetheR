@@ -4714,6 +4714,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Market.MenuCharacterPreview
   characterPrefab: {fileID: 7609907703490673997, guid: 3ef122d0fac5ce14d8c3f1b451bc5559, type: 3}
+  presetCharacterPrefabs: []
   spawnPoint: {fileID: 484314964}
   previewRotationEulerOffset: {x: 0, y: 0, z: 0}
   faceCameraYaw: 1
@@ -4722,14 +4723,7 @@ MonoBehaviour:
   characterCustomizeButton: {fileID: 1691552450}
   customizationCanvasRoot: {fileID: 1401164485}
   closeCustomizeButton: {fileID: 1237443131}
-  skinToneButtons:
-  - {fileID: 595330896}
-  - {fileID: 2034272620}
-  - {fileID: 236799860}
-  - {fileID: 1626871145}
-  - {fileID: 320417789}
-  - {fileID: 1795392816}
-  - {fileID: 1667345761}
+  presetButtons: []
   closeAfterSelection: 1
   autoFindCustomizeButtonByName: 1
   autoFindCustomizeButtonName: Characters

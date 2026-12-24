@@ -110,14 +110,23 @@ namespace Market
             RefreshSelectionUI();
             SetPreviewActive(IsOpen);
             RefreshPreview();
+            if (isOpen)
+            {
+                MarketSfxPlayer.Play2D("16_Own_Recordings", "foley_drawer_open_01", volume: 0.85f, cooldownKey: "drawer_open", cooldownSeconds: 0.2f);
+            }
         }
 
         public void Close()
         {
+            bool wasOpen = isOpen;
             station = null;
             selectedProductName = null;
             isOpen = false;
             if (canvas != null) canvas.enabled = false;
+            if (wasOpen)
+            {
+                MarketSfxPlayer.Play2D("16_Own_Recordings", "foley_drawer_close_01", volume: 0.85f, cooldownKey: "drawer_close", cooldownSeconds: 0.2f);
+            }
             ClearButtons();
             RefreshSelectionUI();
             ClearPreview();

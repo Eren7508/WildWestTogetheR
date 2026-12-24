@@ -90,6 +90,16 @@ namespace Market
             customerText.text = greeting;
             customerCanvas.gameObject.SetActive(true);
 
+            MarketSfxPlayer.PlayAtPoint(
+                transform.position,
+                "02_Konusma_Talking",
+                "dialogue_mumble_",
+                volume: 0.75f,
+                minDistance: 2f,
+                maxDistance: 16f,
+                cooldownKey: $"dialogue_start_{GetInstanceID()}",
+                cooldownSeconds: 0.35f);
+
             // Show options above player's head
             if (playerText != null)
             {
@@ -243,6 +253,31 @@ namespace Market
 
             if (playerText != null) playerText.text = playerLine;
             if (customerText != null) customerText.text = customerLine;
+
+            if (choiceIndex == 1)
+            {
+                MarketSfxPlayer.PlayAtPoint(
+                    transform.position,
+                    "02_Konusma_Talking",
+                    "dialogue_mumble_",
+                    volume: 0.75f,
+                    minDistance: 2f,
+                    maxDistance: 16f,
+                    cooldownKey: $"dialogue_reply_{GetInstanceID()}",
+                    cooldownSeconds: 0.35f);
+            }
+            else if (choiceIndex == 2 || choiceIndex == 3)
+            {
+                MarketSfxPlayer.PlayAtPoint(
+                    transform.position,
+                    "12_Ofkeli_Homurtu_Angry_Grunt",
+                    null,
+                    volume: 0.8f,
+                    minDistance: 2f,
+                    maxDistance: 18f,
+                    cooldownKey: $"dialogue_angry_{GetInstanceID()}",
+                    cooldownSeconds: 0.4f);
+            }
 
             // Apply reputation changes
             if (MarketReputationManager.Instance != null && customerAgent != null)

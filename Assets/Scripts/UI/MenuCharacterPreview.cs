@@ -102,7 +102,7 @@ namespace Market
 
             if (charactersButton == null) return;
 
-            charactersButton.onClick.AddListener(ToggleCustomizationCanvas);
+            charactersButton.gameObject.SetActive(false);
             if (closeCustomizeButton != null) closeCustomizeButton.onClick.AddListener(CloseCustomizationCanvas);
             WirePresetButtons(forceRescan: true);
             uiHooked = true;

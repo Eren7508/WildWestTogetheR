@@ -45,21 +45,30 @@ namespace Market
         [SerializeField] private AudioSource audioSource;
         [SerializeField] private AudioClip morningLoop;
         [SerializeField] private AudioClip nightLoop;
+        [Range(0f, 1f)]
+        [SerializeField] private float morningLoopVolume = 0.45f;
+        [Range(0f, 1f)]
+        [SerializeField] private float nightLoopVolume = 0.65f;
         [SerializeField] private float randomIntervalSeconds = 10f;
         [Range(0f, 1f)]
-        [SerializeField] private float morningRandomChance = 0.35f;
+        [SerializeField] private float morningRandomChance = 0.2f;
         [SerializeField] private List<AudioClip> morningRandomClips = new();
         [Range(0f, 1f)]
-        [SerializeField] private float nightRandomChance = 0.35f;
+        [SerializeField] private float nightRandomChance = 0.06f;
         [SerializeField] private List<AudioClip> nightRandomClips = new();
+        [Range(0f, 1f)]
+        [SerializeField] private float randomClipVolumeScale = 0.25f;
+        [SerializeField] private float nightRandomCooldownSeconds = 35f;
 
         [Header("Day End Report")]
         [SerializeField] private bool showDayEndReport = true;
         [SerializeField] private float rentUsd = 1000f;
+        [SerializeField] private AudioClip dayEndClip;
 
         private bool playing;
         private DayPhase lastPhase;
         private float nextRandomTime;
+        private float lastNightRandomPlayTime = -999f;
         private float nightStartTime;
         private Dictionary<Light, LightController> lightControllers = new();
         private bool dayEndReportVisible;
@@ -125,6 +134,10 @@ namespace Market
             {
                 audioSource = GetComponent<AudioSource>();
             }
+            if (audioSource != null && audioSource.outputAudioMixerGroup == null)
+            {
+                audioSource.outputAudioMixerGroup = MarketSfxPlayer.GetMixerGroup("Ambience");
+            }
 
             playing = playOnStart;
             lastPhase = CurrentPhase;
@@ -175,6 +188,7 @@ namespace Market
                 {
                     lastDayEndReport = MarketPaymentUI.FinalizeDayEndReport(rentUsd);
                     dayEndReportVisible = true;
+                    PlayDayEndSound();
                 }
                 
                 // Handle night light activation
@@ -329,23 +343,52 @@ namespace Market
             }
         }
 
+        private void PlayDayEndSound()
+        {
+            if (dayEndClip != null)
+            {
+                if (audioSource != null)
+                {
+                    audioSource.PlayOneShot(dayEndClip);
+                }
+                return;
+            }
+
+            string clipFilter = lastDayEndReport.IncomeUsd > 0.01f
+                ? "sold_western_guitar_slide"
+                : "not_sold_negative_guitar_tone";
+
+            MarketSfxPlayer.Play2D(
+                "03_Satis_Sale_Feedback",
+                clipFilter,
+                volume: 0.8f,
+                minPitch: 0.98f,
+                maxPitch: 1.02f,
+                cooldownKey: "day_end_sound",
+                cooldownSeconds: 1.0f);
+        }
+
         private void ApplyPhaseAudio(DayPhase phase, bool immediate)
         {
             if (audioSource == null) return;
 
             AudioClip clip = null;
             bool loop = true;
+            float targetVolume = 1f;
 
             if (phase == DayPhase.Morning)
             {
                 clip = morningLoop;
+                targetVolume = Mathf.Clamp01(morningLoopVolume);
             }
             else if (phase == DayPhase.Night)
             {
                 clip = nightLoop;
+                targetVolume = Mathf.Clamp01(nightLoopVolume);
             }
 
             if (clip == null) return;
+            audioSource.volume = targetVolume;
             if (audioSource.clip == clip && audioSource.loop == loop && audioSource.isPlaying) return;
 
             audioSource.clip = clip;
@@ -375,8 +418,9 @@ namespace Market
             }
             else if (phase == DayPhase.Night)
             {
+                if (Time.time - lastNightRandomPlayTime < Mathf.Max(0f, nightRandomCooldownSeconds)) return;
                 list = nightRandomClips;
-                chance = nightRandomChance;
+                chance = Mathf.Min(nightRandomChance, 0.08f);
             }
             else
             {
@@ -389,7 +433,12 @@ namespace Market
             AudioClip clip = list[Random.Range(0, list.Count)];
             if (clip == null) return;
 
-            audioSource.PlayOneShot(clip);
+            if (phase == DayPhase.Night)
+            {
+                lastNightRandomPlayTime = Time.time;
+            }
+
+            audioSource.PlayOneShot(clip, Mathf.Clamp01(randomClipVolumeScale));
         }
 
         private Quaternion GetSunRotation(float t)

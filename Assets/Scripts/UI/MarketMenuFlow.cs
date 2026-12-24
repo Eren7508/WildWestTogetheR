@@ -81,6 +81,14 @@ namespace Market
             menuSceneName = SceneManager.GetActiveScene().name;
             CacheMenuRootUiComponents();
             DontDestroyOnLoad(gameObject);
+            if (GetComponent<MarketAudioSettingsUI>() == null)
+            {
+                gameObject.AddComponent<MarketAudioSettingsUI>();
+            }
+            if (GetComponent<MarketPauseMenuUI>() == null)
+            {
+                gameObject.AddComponent<MarketPauseMenuUI>();
+            }
             ShowPlay();
             SceneManager.sceneLoaded += OnSceneLoaded;
             TrySubscribeNetworkEvents();
@@ -800,6 +808,20 @@ namespace Market
             cb.selectedColor = black;
             cb.disabledColor = black;
             hostStartButton.colors = cb;
+        }
+
+        public void ReturnToMenuFromGameplay()
+        {
+            NetworkManager nm = NetworkManager.Singleton != null ? NetworkManager.Singleton : Object.FindAnyObjectByType<NetworkManager>();
+            if (nm != null && nm.IsListening)
+            {
+                nm.Shutdown();
+            }
+
+            pendingStart = PendingStart.None;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            ReturnToMenu();
         }
 
         private void ReturnToMenu()

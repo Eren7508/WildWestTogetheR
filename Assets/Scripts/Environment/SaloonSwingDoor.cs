@@ -104,8 +104,36 @@ namespace Market
         {
             if (other == null) return;
             if (!IsPusher(other.transform)) return;
+            int prevCount = pusherCount;
             pusherCount++;
             UpdateActiveSide(other.transform);
+
+            if (prevCount == 0 && door != null)
+            {
+                string key = $"door_open_{GetInstanceID()}";
+                MarketSfxPlayer.PlayAtPoint(
+                    door.position,
+                    "01_Kapi_Door",
+                    "open",
+                    volume: 0.7f,
+                    minDistance: 2f,
+                    maxDistance: 18f,
+                    cooldownKey: key,
+                    cooldownSeconds: 0.35f);
+
+                if (Random.value < 0.35f)
+                {
+                    MarketSfxPlayer.PlayAtPoint(
+                        door.position,
+                        "04_Tahta_Gicirti_Wood_Creak",
+                        null,
+                        volume: 0.45f,
+                        minDistance: 1.5f,
+                        maxDistance: 14f,
+                        cooldownKey: $"door_creak_{GetInstanceID()}",
+                        cooldownSeconds: 1.2f);
+                }
+            }
         }
 
         private void OnTriggerStay(Collider other)
@@ -120,13 +148,27 @@ namespace Market
         {
             if (other == null) return;
             if (!IsPusher(other.transform)) return;
+            int prevCount = pusherCount;
             pusherCount = Mathf.Max(0, pusherCount - 1);
-            if (pusherCount == 0)
+            if (prevCount > 0 && pusherCount == 0)
             {
                 returnAtTime = Time.time + Mathf.Max(0f, returnDelaySeconds);
                 float dur = Mathf.Max(0f, wobbleDurationSeconds);
                 wobbleStartTime = returnAtTime;
                 wobbleEndTime = returnAtTime + dur;
+
+                if (door != null)
+                {
+                    MarketSfxPlayer.PlayAtPoint(
+                        door.position,
+                        "01_Kapi_Door",
+                        "close",
+                        volume: 0.65f,
+                        minDistance: 2f,
+                        maxDistance: 18f,
+                        cooldownKey: $"door_close_{GetInstanceID()}",
+                        cooldownSeconds: 0.35f);
+                }
             }
         }
 

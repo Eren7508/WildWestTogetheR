@@ -321,6 +321,15 @@ namespace Market
             {
                 forfeitedCount++;
                 PlayRandomAnimation(madAnimationStates);
+                MarketSfxPlayer.PlayAtPoint(
+                    transform.position,
+                    "16_Own_Recordings",
+                    "foley_table_hit_01",
+                    volume: 1.0f,
+                    minDistance: 8f,
+                    maxDistance: 32f,
+                    cooldownKey: $"table_slam_{GetInstanceID()}",
+                    cooldownSeconds: 0.4f);
             }
             return true;
         }
@@ -467,6 +476,10 @@ namespace Market
                 footstepSource.spatialBlend = 1f;
                 footstepSource.dopplerLevel = 0f;
                 footstepSource.rolloffMode = AudioRolloffMode.Logarithmic;
+                if (footstepSource.outputAudioMixerGroup == null)
+                {
+                    footstepSource.outputAudioMixerGroup = MarketSfxPlayer.GetMixerGroup("SFX");
+                }
                 footstepSource.minDistance = Mathf.Max(0f, footstepFadeMinDistance);
                 footstepSource.maxDistance = Mathf.Max(footstepSource.minDistance + 0.01f, footstepFadeMaxDistance);
             }
@@ -692,6 +705,15 @@ namespace Market
                             agent.isStopped = true;
                         }
                         PlayRandomAnimation(madAnimationStates);
+                        MarketSfxPlayer.PlayAtPoint(
+                            transform.position,
+                            "16_Own_Recordings",
+                            "foley_table_hit_02",
+                            volume: 0.95f,
+                            minDistance: 8f,
+                            maxDistance: 32f,
+                            cooldownKey: $"table_hit2_{GetInstanceID()}",
+                            cooldownSeconds: 0.6f);
                     }
                     return;
                 }

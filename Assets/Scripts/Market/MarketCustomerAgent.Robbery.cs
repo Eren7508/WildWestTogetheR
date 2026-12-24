@@ -35,6 +35,16 @@ namespace Market
             }
 
             Debug.Log("[MarketCustomerAgent] Robbery started! Customer begins pulling out a revolver.");
+
+            MarketSfxPlayer.PlayAtPoint(
+                transform.position,
+                "12_Ofkeli_Homurtu_Angry_Grunt",
+                null,
+                volume: 0.85f,
+                minDistance: 2f,
+                maxDistance: 20f,
+                cooldownKey: $"robbery_grunt_{GetInstanceID()}",
+                cooldownSeconds: 1.0f);
         }
 
         private void UpdateRobbery()

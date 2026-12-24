@@ -582,6 +582,33 @@ namespace Market
                 if (targetCustomer.TakePayment())
                 {
                     AddCashUsd(add);
+                    if (add > 0.0001f)
+                    {
+                        MarketSfxPlayer.Play2D(
+                            "03_Satis_Sale_Feedback",
+                            "sold_",
+                            volume: 0.8f,
+                            cooldownKey: "checkout_sale",
+                            cooldownSeconds: 0.25f);
+                    }
+                    else
+                    {
+                        MarketSfxPlayer.Play2D(
+                            "03_Satis_Sale_Feedback",
+                            "not_sold_",
+                            volume: 0.7f,
+                            cooldownKey: "checkout_sale",
+                            cooldownSeconds: 0.25f);
+                    }
+                }
+                else
+                {
+                    MarketSfxPlayer.Play2D(
+                        "03_Satis_Sale_Feedback",
+                        "not_sold_",
+                        volume: 0.7f,
+                        cooldownKey: "checkout_sale",
+                        cooldownSeconds: 0.25f);
                 }
             }
             

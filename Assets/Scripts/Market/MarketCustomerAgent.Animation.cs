@@ -83,6 +83,16 @@ namespace Market
                 animator.speed = 1f;
                 pingPongTime = 0f;
             }
+
+            MarketSfxPlayer.PlayAtPoint(
+                transform.position,
+                "06_Sopa_Vurma_Stick_Hit",
+                null,
+                volume: 1.0f,
+                minDistance: 8f,
+                maxDistance: 35f,
+                cooldownKey: $"stick_hit_{GetInstanceID()}",
+                cooldownSeconds: 0.65f);
         }
 
         public void PlayHittingAnimationOnce()
@@ -120,6 +130,26 @@ namespace Market
                 onceAnimationTimer = GetHittingClipLength(selectedState, 1.2f);
                 animator.SetFloat(speedParamHash, 0f);
             }
+
+            MarketSfxPlayer.PlayAtPoint(
+                transform.position,
+                "06_Sopa_Vurma_Stick_Hit",
+                "wood_hard_hit",
+                volume: 1.0f,
+                minDistance: 8f,
+                maxDistance: 35f,
+                cooldownKey: $"stick_hit_{GetInstanceID()}",
+                cooldownSeconds: 0.55f);
+
+            MarketSfxPlayer.PlayAtPoint(
+                transform.position,
+                "12_Ofkeli_Homurtu_Angry_Grunt",
+                null,
+                volume: 0.8f,
+                minDistance: 6f,
+                maxDistance: 28f,
+                cooldownKey: $"hit_grunt_{GetInstanceID()}",
+                cooldownSeconds: 1.5f);
         }
 
         private float GetHittingClipLength(string selectedState, float fallback)

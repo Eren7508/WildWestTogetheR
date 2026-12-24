@@ -40,6 +40,10 @@ namespace Market
             
             audioSource.loop = false; 
             audioSource.playOnAwake = false;
+            if (audioSource.outputAudioMixerGroup == null)
+            {
+                audioSource.outputAudioMixerGroup = MarketSfxPlayer.GetMixerGroup("Music");
+            }
             
             InitializePlaylist();
             

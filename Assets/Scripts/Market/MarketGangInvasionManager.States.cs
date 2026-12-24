@@ -886,6 +886,19 @@ namespace Market
                 case InvasionState.BeatingPlayer:
                     countdownTimer -= Time.deltaTime;
 
+                    if (invaders.Count > 1 && invaders[1] != null)
+                    {
+                        MarketSfxPlayer.PlayAtPoint(
+                            invaders[1].transform.position,
+                            "06_Sopa_Vurma_Stick_Hit",
+                            null,
+                            volume: 1.0f,
+                            minDistance: 8f,
+                            maxDistance: 35f,
+                            cooldownKey: "gang_beating_stick_hit",
+                            cooldownSeconds: 0.7f);
+                    }
+
                     // Keep everyone looking at the center/drop point
                     for (int i = 0; i < invaders.Count; i++)
                     {

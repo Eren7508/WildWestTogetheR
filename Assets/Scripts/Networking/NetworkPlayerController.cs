@@ -242,6 +242,19 @@ namespace Market.Networking
                 Vector3 move = GetMoveWorldDirection(moveInput);
                 transform.position += move * (moveSpeed * Time.deltaTime);
 
+                if (move.sqrMagnitude > 0.01f && Random.value < 0.04f)
+                {
+                    MarketSfxPlayer.PlayAtPoint(
+                        transform.position,
+                        "04_Tahta_Gicirti_Wood_Creak",
+                        null,
+                        volume: 0.3f,
+                        minDistance: 1.5f,
+                        maxDistance: 12f,
+                        cooldownKey: "player_wood_creak",
+                        cooldownSeconds: 4.5f);
+                }
+
                 float yawDelta = 0f;
                 if (enableMouseLook)
                 {
