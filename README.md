@@ -89,7 +89,7 @@ A focused Wild West shop and surrounding frontier area built around a repeatable
 
 ## Gameplay Video
 
-- **Gameplay Video:** [GithubGamePlay.mkv](GithubGamePlay.mkv) (2–3 minute gameplay showcase demonstrating key sounds, triggers, and interactions)
+- **Gameplay Video:** [GithubGamePlay.zip](GithubGamePlay.zip) (2–3 minute gameplay showcase demonstrating key sounds, triggers, and interactions)
 
 ---
 
